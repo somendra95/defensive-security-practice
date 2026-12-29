@@ -2,6 +2,8 @@
 
 **5 SOC investigations · 10 application security reviews · 15 worked handovers**
 
+**[Open the interactive casebook](https://somendra95.github.io/defensive-security-practice/)** · [Start with SOC triage](https://somendra95.github.io/defensive-security-practice/#soc-01) · [Try an application review](https://somendra95.github.io/defensive-security-practice/#a10)
+
 A dashboard goes silent. Is the workstation idle, or have logs stopped arriving? In each case, select two records, decide what the evidence supports and compare your handover with a worked example.
 
 > Independent, AI-assisted practice using fictional records. These materials do not represent a completed course, assessment, certification or platform credit from TryHackMe, Hack The Box or OWASP.
