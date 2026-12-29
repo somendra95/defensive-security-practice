@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Practise 15 defensive security cases with synthetic evidence, guided decisions and worked handovers. Free, self-contained and AI-assisted.">
+<title>Defensive security practice · Somendra</title>
+<style>
+:root{--ink:#102c38;--navy:#102c38;--muted:#49616b;--body:#f2f5f4;--rule:#d5dfdf;--light:#e1f5ed;--teal:#006b57;--pop:#92e8cb;--gold:#884812;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{background:var(--body);color:var(--ink);font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;scroll-padding-top:12px}
+body,h1,h2,h3,p,fieldset{margin:0}button,a,textarea,select,input{font:inherit}button,a,select,label{touch-action:manipulation}button,select{cursor:pointer}button,select,textarea{color:inherit}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}button{background:white;border:1px solid #bbcacc;border-radius:9px;padding:10px 15px;font-weight:650;font-size:.9rem}button:hover{background:#e8f4f1;border-color:var(--teal)}button:disabled{opacity:.43;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,label:has(input:focus-visible){outline:3px solid #d79018;outline-offset:3px}h1:focus{outline:none}.skip{position:absolute;top:-60px;left:16px;z-index:10;background:white;padding:8px}.skip:focus{top:10px}
+header{background:var(--navy);color:white}.cap{max-width:1510px;margin:auto;display:flex;padding:20px 40px;align-items:center;gap:15px}.logo{width:45px;flex:none;display:block}.brand{font-size:1.17rem;font-weight:740;letter-spacing:-.015em;line-height:1.25}.brand span{display:block;font-size:.78rem;margin-top:5px;font-weight:450;color:#bed2d8;letter-spacing:.02em}.cap button{background:transparent;border:1px solid #58747d;color:#fff;display:flex;gap:7px;align-items:center}.cap button:hover{background:#214959}.cap button svg{width:18px;height:18px}.progress{margin-left:auto;margin-right:14px;min-width:148px;font:600 .79rem/1.4 var(--mono);color:#c9ffea}.track{height:5px;overflow:hidden;background:#45616a;margin-top:7px;border-radius:7px}.track i{background:var(--pop);width:0;display:block;height:100%}
+.shell{max-width:1510px;margin:auto;display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start;gap:34px;padding:30px 40px 0}.rail{font-size:.88rem}.group{font:700 .73rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#516772;margin:2px 0 8px 8px}.group.second{margin-top:22px}.items{display:grid;gap:3px}.items button{width:100%;display:flex;gap:10px;border:none;align-items:center;padding:10px 9px;background:none;text-align:left;font-size:.858rem;font-weight:520;line-height:1.25}.items button:hover{background:#dfebe7}.items button[aria-current]{background:#cdece0;font-weight:680;color:#064d42}.items .num{font:600 .76rem var(--mono);min-width:29px;letter-spacing:-.03em;color:#43616d}.items button[aria-current] .num,.seen{color:var(--teal)}.seen{margin-left:auto;font-weight:700}.rail .hint{border-top:1px solid #c4d2d3;margin:20px 8px 0;padding:16px 0;color:var(--muted);font-size:.79rem}.mobile{display:none}.main{min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:.82rem}.topline strong{font:700 .77rem var(--mono);text-transform:uppercase;letter-spacing:.045em;color:var(--teal)}.badge{display:inline-block;border-radius:5px;font:600 .72rem/1.3 var(--mono);padding:5px 8px;background:#e3e9e9;color:#3d5661;white-space:nowrap}
+h1{margin:9px 0;font-size:clamp(2.1rem,3.5vw,3.2rem);font-weight:740;line-height:1.07;letter-spacing:-.046em;overflow-wrap:anywhere}h2{font-size:1.1rem;line-height:1.3;letter-spacing:-.02em}h3{font-size:1rem;line-height:1.35}.intro{max-width:84ch;font-size:1.04rem;line-height:1.56;color:#304955;margin-bottom:22px}
+.stack{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:18px}.panel{background:white;border:1px solid var(--rule);border-radius:15px;padding:21px;box-shadow:0 2px 2px #18394104}fieldset{border:0;padding:0;min-width:0}legend{padding:0;width:100%}.step{font:700 .77rem var(--mono);margin-right:8px;color:var(--teal)}.prompt{font-size:.95rem;line-height:1.44;margin-top:10px;color:#38505a;min-height:2.95em}.rowhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.count{font:600 .78rem var(--mono);color:#3c6268}.choices{display:grid;gap:9px;margin-top:13px}.record,.choice{border-radius:10px;display:flex;gap:11px;padding:12px;position:relative;cursor:pointer;border:1px solid var(--rule);align-items:flex-start}.record:hover,.choice:hover{background:#f5faf9;border-color:#8fbdb4}.record:has(:checked),.choice:has(:checked){border-color:#07806b;background:#eefaf5;box-shadow:0 0 0 .5px #07806b}.record input,.choice input{flex:none;accent-color:var(--teal);width:17px;height:17px;margin:2px 0 0}.record .meta{display:flex;flex-wrap:wrap;gap:3px 9px;font:600 .74rem/1.45 var(--mono);color:#285865;margin-bottom:5px}.record .meta b{color:var(--teal)}.detail{font-size:.9rem;line-height:1.42;display:block}.choice{padding:13px 12px;line-height:1.43;font-size:.92rem}.choice b{font-family:var(--mono);color:var(--teal);margin-right:6px}
+.actions{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}.primary{background:var(--teal);border:1px solid var(--teal);color:white;padding:11px 17px}.primary:hover{background:#064d42}.link{color:var(--teal);border:0;padding:10px 5px;background:none;font-weight:650;text-decoration:underline;text-underline-offset:4px}.error{font-size:.86rem;color:#903711;margin:10px 0 0}.error:empty{display:none}.result{padding:18px;background:#edf8f1;border-left:4px solid #108467;border-radius:6px;margin-top:18px;font-size:.92rem}.result.rethink{background:#fff6df;border-color:#cd812c}.result h3{margin-bottom:8px}.result p+p{margin-top:8px}.result ul{margin:7px 0 10px;padding-left:21px}.result b{font-weight:660}.result .handoff{border-top:1px solid #a3c7bd;margin:13px 0 6px;padding-top:12px}.notes{margin-top:19px}.notes label{font-weight:650;display:block;font-size:.94rem;margin-bottom:7px}.notes small{color:var(--muted);font-size:.78rem;line-height:1.4;display:block}textarea{resize:vertical;min-height:86px;padding:11px;display:block;border:1px solid #bccbcc;border-radius:8px;width:100%;background:#fbfdfc;font-size:.92rem;margin-bottom:7px}.navbuttons{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}.navbuttons span{font:600 .81rem var(--mono);color:var(--muted)}footer{color:var(--muted);font-size:.82rem;line-height:1.53;border-top:1px solid #c9d6d6;padding:18px 0 32px;margin-top:8px}footer p{margin-bottom:6px}.source{display:flex;gap:6px 16px;flex-wrap:wrap}footer details{margin-top:9px}summary{cursor:pointer;font-weight:650;color:var(--ink)}footer details p{margin-top:9px}
+@media(max-width:1200px){.shell{grid-template-columns:215px minmax(0,1fr);gap:19px;padding:24px}.panel{padding:17px}.stack{gap:13px}.cap{padding:19px 24px}.items button{padding:9px 7px}}
+@media(max-width:1050px){.rail{display:none}.shell{display:block;padding:21px 25px}.mobile{display:flex;gap:11px;align-items:center;margin-bottom:17px}.mobile label{font-weight:650;color:#395563;font-size:.9rem}.mobile select{border:1px solid #afc1c3;background:white;padding:10px;border-radius:8px;min-width:0;flex:1;font-size:.916rem}.stack{gap:16px}}
+@media(max-width:735px){.shell{padding:17px 15px 0}.cap{padding:16px;gap:9px;flex-wrap:wrap}.logo{width:34px}.brand{font-size:1rem;flex:1}.brand span{font-size:.7rem}.progress{order:4;display:flex;align-items:center;margin:4px 0 0;gap:12px;font-size:.73rem;width:100%}.track{margin:0;flex:1;height:4px}.cap button{font-size:.84rem;padding:8px}.stack{grid-template-columns:1fr}.prompt{min-height:0}.badge{font-size:.68rem}.topline strong{font-size:.71rem}.intro{font-size:.98rem;margin-bottom:15px}.panel{padding:16px 14px}.mobile label{font-size:.8rem}.mobile select{padding:10px 6px;font-size:.88rem}.navbuttons button{padding:10px 13px}.record .meta{font-size:.75rem}.detail,.choice{font-size:.955rem}.main{margin-top:12px}h1{font-size:2.1rem}.navbuttons span{font-size:.78rem}}
+@media(max-width:410px){.cap button svg,.mobile label{display:none}.brand span{font-size:.66rem}.badge{white-space:normal;text-align:center;max-width:105px}.cap button{padding:8px 6px}.navbuttons{gap:6px}.navbuttons button{padding:9px}.topline{gap:5px}}
+@media print{.rail,.mobile,.actions,.navbuttons,header,.notes,footer{display:none}.stack,.shell{display:block}.panel{box-shadow:none;margin:10px 0}.record,.choice{break-inside:avoid}body,html{background:white}h1{font-size:24pt}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to case</a>
+<header><div class="cap">
+<svg class="logo" viewBox="0 0 42 44" fill="none" aria-hidden="true"><path d="M21 2 38 8v12c0 10-7 17-17 22C11 37 4 30 4 20V8Z" stroke="#9ae7ca" stroke-width="2.3"/><path d="M9 21h7l4-8 4 15 4-7h5" stroke="#f6fcfa" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="brand">Defensive security practice<span>Somendra &nbsp; / &nbsp; AI-assisted casebook</span></div>
+<div class="progress" aria-live="polite"><span id="progress"></span><div class="track"><i id="bar"></i></div></div>
+<button id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save notes</button>
+</div></header>
+<noscript><p>This practice file needs JavaScript. See the accompanying CASEBOOK.md for all 15 worked cases.</p></noscript>
+<div class="shell">
+<aside class="rail"><nav id="nav" aria-label="All practice cases"></nav><p class="hint">Each case uses fictional records. Choose two pieces of evidence and a decision, then compare your reasoning with the walkthrough.</p></aside>
+<div class="mobile"><label for="jump">Choose a case</label><select id="jump" aria-label="Choose a case"></select></div>
+<main class="main" id="main">
+<div id="case"></div>
+<div class="navbuttons"><button id="prev">← Previous</button><span id="position"></span><button id="next">Next case →</button></div>
+<footer>
+<p><b>Independent, AI-assisted practice.</b> All records are fictional. These exercises do not award credit, badges or certificates from TryHackMe, Hack The Box or OWASP. Reviewed cases count walkthroughs opened during this visit.</p>
+<p>Practice data and notes stay in this tab until you close or reload it. Save notes to keep a local text copy. Use fictional details only.</p>
+<details><summary>References and attribution</summary>
+<p>The application cases follow the category order of the <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener noreferrer">OWASP Top 10 (2025)</a> by the OWASP Top 10 team, published under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. The case titles, examples and notes are original teaching material. A01 to A10 are category references.</p>
+<div class="source"><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">NIST incident response guidance</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP logging guidance</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP error handling guidance</a></div></details></footer>
+</main></div>
+<script>
+'use strict';
+const cases = [
+ {
+  "id": "SOC 01",
+  "title": "A new destination",
+  "focus": "Network traffic analysis",
+  "context": "At 09:10, a workstation contacted a destination it had never used before. A change ticket covers a software update between 09:00 and 09:30. The shift lead wants to know whether to close the alert.",
+  "question": "Which two records link the connection to the planned update?",
+  "records": [
+   [
+    "09:09",
+    "DNS log",
+    "WS-14 resolved updates.example to 192.0.2.24."
+   ],
+   [
+    "09:10",
+    "Flow log",
+    "WS-14 opened an encrypted connection to 192.0.2.24. The client used process 482."
+   ],
+   [
+    "09:10",
+    "Inventory",
+    "WS-14 belongs to the finance team. A separate machine has the same operating system."
+   ],
+   [
+    "09:10",
+    "Endpoint log",
+    "On WS-14, process 482 is the approved updater. Its job matches change CH-27."
+   ]
+  ],
+  "key": [
+   1,
+   3
+  ],
+  "options": [
+   [
+    "Close because the destination name sounds familiar.",
+    "A name alone cannot identify the program that connected."
+   ],
+   [
+    "Document the approved update and close this alert.",
+    "The host, process, time and change record agree. The conclusion applies to this event."
+   ],
+   [
+    "Escalate every first-time connection immediately.",
+    "A new destination warrants review. The approved process and matching change resolve this alert."
+   ]
+  ],
+  "answer": 1,
+  "rationale": "The flow identifies the process on WS-14. The endpoint event ties that same process to the approved change. The DNS result helps with context but cannot establish the process identity.",
+  "note": "WS-14 contacted 192.0.2.24 at 09:10 through the approved updater for CH-27. Close this alert and retain the two matching records."
+ },
+ {
+  "id": "SOC 02",
+  "title": "The silent workstation",
+  "focus": "Log availability",
+  "context": "Host WS-08 looks quiet in the monitoring dashboard. Its last searchable event arrived at 10:15. You need to distinguish missing evidence from a genuinely idle host.",
+  "question": "Which two records best explain the gap in the dashboard?",
+  "records": [
+   [
+    "10:30",
+    "Endpoint log",
+    "WS-08 recorded eight local events in the last five minutes."
+   ],
+   [
+    "10:31",
+    "Queue monitor",
+    "The WS-08 forwarder has 114 unsent records. Last delivery was at 10:15."
+   ],
+   [
+    "10:32",
+    "Dashboard",
+    "No high-severity alerts appear for WS-08."
+   ],
+   [
+    "10:32",
+    "Asset list",
+    "WS-08 is assigned to the training room."
+   ]
+  ],
+  "key": [
+   0,
+   1
+  ],
+  "options": [
+   [
+    "Close the review because there are no severe alerts.",
+    "The dashboard has incomplete input. Its silence says little about the host."
+   ],
+   [
+    "Classify the host as compromised.",
+    "The queue explains the missing events. It gives no evidence of a compromise."
+   ],
+   [
+    "Report a delivery gap and request a controlled replay.",
+    "Restore delivery, preserve the queue and reconcile received events before closing the gap."
+   ]
+  ],
+  "answer": 2,
+  "rationale": "Local events show the machine is active. The unsent queue explains why those records have not reached the dashboard.",
+  "note": "Visibility for WS-08 is incomplete after 10:15. Ask the logging team to restore forwarding, preserve queued records and confirm the missing interval is searchable."
+ },
+ {
+  "id": "SOC 03",
+  "title": "Two clocks, one event",
+  "focus": "Timeline reconstruction",
+  "context": "A support ticket and a service log appear to disagree about when an export finished. The service uses UTC. The support desk uses India Standard Time (UTC+05:30). All records refer to the same day.",
+  "question": "Which records describe the same export at the same instant?",
+  "records": [
+   [
+    "08:42 UTC",
+    "Service",
+    "Export E-51 completed on worker 3."
+   ],
+   [
+    "14:12 IST",
+    "Support",
+    "Export E-57 completed on worker 3."
+   ],
+   [
+    "14:12 IST",
+    "Support",
+    "Export E-51 completed on worker 3."
+   ],
+   [
+    "08:42 IST",
+    "Support",
+    "Export E-51 entered the queue."
+   ]
+  ],
+  "key": [
+   0,
+   2
+  ],
+  "options": [
+   [
+    "Record one completion at 14:12 IST.",
+    "The export identifier, event type and converted time all match."
+   ],
+   [
+    "Record two completions because the clock readings differ.",
+    "Converting the times puts both completion records at the same instant."
+   ],
+   [
+    "Merge all reports from worker 3.",
+    "A worker can process several exports. Retain the identifier and event type."
+   ]
+  ],
+  "answer": 0,
+  "rationale": "08:42 UTC plus 5 hours 30 minutes is 14:12 IST. Only the completion for E-51 matches both the time and event type.",
+  "note": "Export E-51 completed once at 08:42 UTC / 14:12 IST. Preserve the original timestamps and use one time zone in the incident timeline."
+ },
+ {
+  "id": "SOC 04",
+  "title": "An unresolved file alert",
+  "focus": "Incident escalation",
+  "context": "A file alert appears on a shared workstation. The normal procedure is to escalate when a protective action fails and the file is still present. The file has not been analysed.",
+  "question": "Which records show that the escalation condition is met?",
+  "records": [
+   [
+    "11:02",
+    "Alert",
+    "The scanner assigned a medium-confidence warning to file F-20."
+   ],
+   [
+    "11:03",
+    "Action log",
+    "The endpoint agent could not quarantine F-20. The action ended in an error."
+   ],
+   [
+    "11:04",
+    "Activity log",
+    "The workstation user opened the help page."
+   ],
+   [
+    "11:05",
+    "Inventory",
+    "The latest inventory still lists F-20 on the affected device."
+   ]
+  ],
+  "key": [
+   1,
+   3
+  ],
+  "options": [
+   [
+    "Mark the file as confirmed malware.",
+    "The warning is a signal for review. No definitive classification is available."
+   ],
+   [
+    "Close the alert because an action was requested.",
+    "An action request does not establish that containment succeeded."
+   ],
+   [
+    "Escalate with the failed action and current file status.",
+    "Include the error and latest inventory, and leave the file classification open."
+   ]
+  ],
+  "answer": 2,
+  "rationale": "The action result establishes the failure. The later inventory confirms the file remains on the machine. The alert severity alone cannot answer the containment question.",
+  "note": "F-20 remains present after quarantine failed at 11:03. Escalate to the incident handler for approved containment and analysis. Classification remains open."
+ },
+ {
+  "id": "SOC 05",
+  "title": "A burst of notifications",
+  "focus": "Alert correlation",
+  "context": "The duty phone shows three notifications in 30 seconds. You are reconciling the incident queue before handover. Your process groups delivery retries under their original source event.",
+  "question": "Which two notifications belong to the same source event?",
+  "records": [
+   [
+    "16:00:04",
+    "Notification A",
+    "Host WEB-2, source EVT-41, delivery attempt 1."
+   ],
+   [
+    "16:00:09",
+    "Notification B",
+    "Host WEB-2, source EVT-42, delivery attempt 1."
+   ],
+   [
+    "16:00:24",
+    "Notification C",
+    "Host WEB-2, source EVT-41, delivery attempt 2."
+   ],
+   [
+    "16:01:00",
+    "Dashboard",
+    "The system recorded three deliveries in the last minute."
+   ]
+  ],
+  "key": [
+   0,
+   2
+  ],
+  "options": [
+   [
+    "Group A and B because they occurred close together.",
+    "Their identifiers differ. Proximity alone is not enough."
+   ],
+   [
+    "Group A and C. Keep B separate.",
+    "The matching host and source event identify a delivery retry."
+   ],
+   [
+    "Close all three because retries are expected.",
+    "Grouping deliveries changes the count. The two underlying events still need review."
+   ]
+  ],
+  "answer": 1,
+  "rationale": "The source event is stable across delivery attempts. A and C share EVT-41, while B refers to EVT-42.",
+  "note": "Three notifications represent two distinct events on WEB-2. Link A and C to EVT-41, retain their delivery history and investigate EVT-42 separately."
+ },
+ {
+  "id": "A01",
+  "title": "Who can approve a refund?",
+  "focus": "Access control",
+  "context": "The refund team is retiring temporary permissions. Company policy allows only current finance approvers to approve refunds. You are reviewing a planned access change.",
+  "question": "Which two records determine whether the old grant still belongs?",
+  "records": [
+   [
+    "Policy",
+    "Finance owner",
+    "Only current members of the Approvers group may approve a refund."
+   ],
+   [
+    "Roster",
+    "Support lead",
+    "U-17 is still employed in customer support."
+   ],
+   [
+    "Grant",
+    "Access register",
+    "User U-17 left Approvers yesterday but still has a direct refund approval grant."
+   ],
+   [
+    "Review",
+    "Ticketing",
+    "The next quarterly report is due Friday."
+   ]
+  ],
+  "key": [
+   0,
+   2
+  ],
+  "options": [
+   [
+    "Keep the grant until the next quarterly review.",
+    "The grant is inconsistent with the current policy today."
+   ],
+   [
+    "Ask for a second manager to receive email notifications.",
+    "Extra notifications do not change the effective permission."
+   ],
+   [
+    "Request removal of the obsolete grant and verify effective access.",
+    "Have the access owner reconcile permissions with the current group and record the outcome."
+   ]
+  ],
+  "answer": 2,
+  "rationale": "The owner defines eligibility. The grant record shows a direct permission that outlived group membership.",
+  "note": "Ask the finance access owner to remove U-17’s residual approval grant, confirm effective access and attach the result to the review."
+ },
+ {
+  "id": "A02",
+  "title": "A production exception",
+  "focus": "Configuration review",
+  "context": "An operations team is reviewing the settings of a customer support application. The production baseline permits standard diagnostics only. Time-limited exceptions are recorded separately.",
+  "question": "Which two records justify a configuration correction today?",
+  "records": [
+   [
+    "Current",
+    "Production",
+    "Detailed request logging is enabled in the live environment."
+   ],
+   [
+    "Expired",
+    "Exception register",
+    "The temporary approval for detailed logging ended yesterday. No renewal exists."
+   ],
+   [
+    "Current",
+    "Test environment",
+    "Detailed logging is permitted in the isolated test environment."
+   ],
+   [
+    "Current",
+    "Capacity report",
+    "The logging volume is below the quota."
+   ]
+  ],
+  "key": [
+   0,
+   1
+  ],
+  "options": [
+   [
+    "Restore the production baseline and review the affected period.",
+    "Return to approved settings and ask the data owner to assess handling of existing logs."
+   ],
+   [
+    "Raise the storage quota.",
+    "The available capacity does not make the exception valid."
+   ],
+   [
+    "Treat test approval as an extension for production.",
+    "An approval applies only to the environment and period it names."
+   ]
+  ],
+  "answer": 0,
+  "rationale": "The production setting is still active after its exception expired. Test settings and spare storage do not extend that approval.",
+  "note": "Return production to standard diagnostics under change control. Document the end of the exception and review retained records with the data owner."
+ },
+ {
+  "id": "A03",
+  "title": "A component changes hands",
+  "focus": "Software supply chain",
+  "context": "Release policy requires a recorded owner and a reviewed source for every third-party component. A package has changed publisher. You are checking the release paperwork.",
+  "question": "Which two records determine the release decision?",
+  "records": [
+   [
+    "Build",
+    "CI dashboard",
+    "The application compiled successfully."
+   ],
+   [
+    "Inventory",
+    "Component register",
+    "The proposed package now comes from publisher B. The approval covers publisher A only."
+   ],
+   [
+    "Testing",
+    "QA report",
+    "The existing user interface tests all passed."
+   ],
+   [
+    "Approval",
+    "Release register",
+    "No review of publisher B or its distribution source is recorded."
+   ]
+  ],
+  "key": [
+   1,
+   3
+  ],
+  "options": [
+   [
+    "Proceed because compilation succeeded.",
+    "A successful build answers a different question from source approval."
+   ],
+   [
+    "Hold the component change for a source and ownership review.",
+    "Resolve the missing evidence before including the change in a release."
+   ],
+   [
+    "Declare the new publisher malicious.",
+    "The records show an approval gap. They do not establish malicious conduct."
+   ]
+  ],
+  "answer": 1,
+  "rationale": "The inventory shows what changed. The release register shows that the new publisher and source have not received the required review.",
+  "note": "The component changed publishers. Pause the change, assign a reviewer and update the approved inventory once evidence is available."
+ },
+ {
+  "id": "A04",
+  "title": "The archive copy",
+  "focus": "Data protection",
+  "context": "A records team is reviewing the storage of confidential reports. The data owner requires managed encryption for every retained copy, including temporary archives.",
+  "question": "Which two records show where the requirement still needs attention?",
+  "records": [
+   [
+    "Register",
+    "Classification",
+    "Archive AR-2 contains retained confidential reports."
+   ],
+   [
+    "Primary",
+    "Storage report",
+    "Managed encryption is active for the live reporting database."
+   ],
+   [
+    "Archive",
+    "Storage report",
+    "AR-2 is marked unencrypted. No compensating protection is recorded."
+   ],
+   [
+    "Schedule",
+    "Backup team",
+    "AR-2 was copied at the approved time."
+   ]
+  ],
+  "key": [
+   0,
+   2
+  ],
+  "options": [
+   [
+    "Ask the data owner to restrict access and move AR-2 to approved protected storage.",
+    "Follow the retention process, then confirm the archive protection in the storage report."
+   ],
+   [
+    "Accept the primary database report for all copies.",
+    "The archive is a separate copy with its own protection status."
+   ],
+   [
+    "Delete the archive immediately.",
+    "The owner requires retention. Do not dispose of records outside the authorised procedure."
+   ]
+  ],
+  "answer": 0,
+  "rationale": "The classification establishes the protection requirement for this copy. Its own storage report shows that the requirement is unmet.",
+  "note": "Keep AR-2 under controlled access, arrange approved encryption through the storage team and obtain a new protection report without changing retention."
+ },
+ {
+  "id": "A05",
+  "title": "A safer report filter",
+  "focus": "Keeping data separate from queries",
+  "context": "The reporting team is choosing a design for a new search filter. Its engineering standard requires the database library to treat user-entered search terms as data.",
+  "question": "Which two design records show that the requirement is met?",
+  "records": [
+   [
+    "Interface",
+    "Design note",
+    "The browser suggests common search terms."
+   ],
+   [
+    "Service",
+    "Design note",
+    "The service selects a fixed, reviewed statement for each report."
+   ],
+   [
+    "Display",
+    "Design note",
+    "The interface limits how much text appears in the results table."
+   ],
+   [
+    "Database",
+    "Library contract",
+    "Search terms are supplied through the library’s separate parameter bindings."
+   ]
+  ],
+  "key": [
+   1,
+   3
+  ],
+  "options": [
+   [
+    "Approve the browser suggestions as the main control.",
+    "Suggestions improve convenience. The requirement concerns how the service handles data."
+   ],
+   [
+    "Accept the result display limit as the control.",
+    "A display limit cannot show how the database receives values."
+   ],
+   [
+    "Approve the fixed statement and separate value bindings.",
+    "The service design and library contract together establish the intended separation."
+   ]
+  ],
+  "answer": 2,
+  "rationale": "A fixed statement supplies the query structure. Parameter binding supplies the search term independently. Both records support the design decision.",
+  "note": "Record the fixed report statements and bound values as the approved design. Ask engineering to retain review evidence when a new report is added."
+ },
+ {
+  "id": "A06",
+  "title": "Two people, one approval",
+  "focus": "Secure workflow design",
+  "context": "The payments team requires two different people for a high-value refund. The review concerns whether the proposed workflow enforces separation of duties.",
+  "question": "Which two records decide whether this design can be approved?",
+  "records": [
+   [
+    "Policy",
+    "Payments owner",
+    "A second person must approve a high-value refund."
+   ],
+   [
+    "Workflow",
+    "State model",
+    "The only transition condition is that the reviewer has an approver role. The originator is not compared."
+   ],
+   [
+    "Copy",
+    "Interface",
+    "The confirmation page reminds users to seek independent review."
+   ],
+   [
+    "Analytics",
+    "Dashboard",
+    "Median review time was three minutes last quarter."
+   ]
+  ],
+  "key": [
+   0,
+   1
+  ],
+  "options": [
+   [
+    "Approve because the workflow includes two screens.",
+    "Two screens can be completed by one person. The requirement concerns distinct identities."
+   ],
+   [
+    "Require a distinct reviewer in the approval rule before sign-off.",
+    "Make the two-person requirement part of the workflow itself and retain both identities in its audit history."
+   ],
+   [
+    "Use a longer review timer.",
+    "Elapsed time does not establish an independent review."
+   ]
+  ],
+  "answer": 1,
+  "rationale": "The policy requires distinct people. The proposed state transition records a role check but has no distinct-person rule.",
+  "note": "Return the design to the workflow owner. Require separate originator and reviewer identities for these approvals and document the acceptance criteria."
+ },
+ {
+  "id": "A07",
+  "title": "The identity check",
+  "focus": "Authentication assurance",
+  "context": "An internal console is entering service. The operations team requires multi-factor authentication for every staff sign-in. You need assurance that the requirement applies to the console.",
+  "question": "Which two records provide the strongest evidence of coverage?",
+  "records": [
+   [
+    "Roster",
+    "Training",
+    "Every member attended the access briefing."
+   ],
+   [
+    "Policy",
+    "Identity service",
+    "The enforced multi-factor policy covers all staff sign-ins to this console with no listed exclusions."
+   ],
+   [
+    "Record",
+    "Access review",
+    "A sample console sign-in records successful verification of both factors under the enforced policy."
+   ],
+   [
+    "Survey",
+    "Service desk",
+    "Most staff reported no issues signing in."
+   ]
+  ],
+  "key": [
+   1,
+   2
+  ],
+  "options": [
+   [
+    "Record the policy scope and sample evidence, then continue routine monitoring.",
+    "The enforced policy covers the specified population and the sample shows the policy in operation."
+   ],
+   [
+    "Declare every historical sign-in verified by the sample.",
+    "One example cannot establish what happened during every past session."
+   ],
+   [
+    "Use the training roster as sole proof of coverage.",
+    "Attendance alone does not demonstrate technical enforcement."
+   ]
+  ],
+  "answer": 0,
+  "rationale": "The policy defines scope. The audit record supplies a concrete example. Keep the conclusion limited to the current policy and observed evidence.",
+  "note": "Current policy covers all staff console sign-ins. One sampled event shows both factors verified. Retain the evidence and monitor future policy changes."
+ },
+ {
+  "id": "A08",
+  "title": "A release on hold",
+  "focus": "Software and data integrity",
+  "context": "An internal release gate requires both matching release provenance and a successful integrity check for the exact artifact being deployed.",
+  "question": "Which two records control the decision on release R-32?",
+  "records": [
+   [
+    "Manifest",
+    "Release owner",
+    "The approved build is R-32 from pipeline P-2."
+   ],
+   [
+    "Calendar",
+    "Operations",
+    "The maintenance window closes in 15 minutes."
+   ],
+   [
+    "Verification",
+    "Release service",
+    "Artifact R-32 from pipeline P-2 returned an integrity mismatch. Deployment is paused."
+   ],
+   [
+    "Testing",
+    "QA team",
+    "The prior R-31 release passed its acceptance checks."
+   ]
+  ],
+  "key": [
+   0,
+   2
+  ],
+  "options": [
+   [
+    "Rely on the R-31 acceptance record.",
+    "The decision applies to a different artifact."
+   ],
+   [
+    "Proceed because the maintenance window is closing.",
+    "The time limit does not satisfy the integrity gate."
+   ],
+   [
+    "Keep deployment paused and request a verified artifact.",
+    "Retain the discrepancy and refer it to the release owner for reconciliation."
+   ]
+  ],
+  "answer": 2,
+  "rationale": "The approved build and the check refer to the same release and pipeline. The failed integrity check prevents release even though the provenance labels match.",
+  "note": "Hold R-32. Attach the matching manifest and integrity result, then request a verified replacement through the approved pipeline."
+ },
+ {
+  "id": "A09",
+  "title": "The alert that never arrived",
+  "focus": "Logging and alert delivery",
+  "context": "A scheduled monitoring exercise generates a harmless test event. The on-call team received no notification. You need to identify which part of the reporting chain needs attention.",
+  "question": "Which two records locate the delivery problem?",
+  "records": [
+   [
+    "Exercise",
+    "Planner",
+    "Test window began at 12:00."
+   ],
+   [
+    "Rule",
+    "Monitor",
+    "The rule matched test event T-90 and created notification N-18 at 12:01."
+   ],
+   [
+    "Roster",
+    "Shift schedule",
+    "An analyst was assigned to the noon shift."
+   ],
+   [
+    "Delivery",
+    "Notification service",
+    "N-18 could not be routed to a destination. No delivery receipt exists."
+   ]
+  ],
+  "key": [
+   1,
+   3
+  ],
+  "options": [
+   [
+    "Treat a rule match as successful notification.",
+    "A rule match and a delivery receipt establish different things."
+   ],
+   [
+    "Ask the routing owner to restore delivery and verify with another approved test.",
+    "The matching identifier connects the generated notice to the unsuccessful delivery."
+   ],
+   [
+    "Ask the analyst to acknowledge a notification they never received.",
+    "The roster offers no delivery evidence. Confirm routing first."
+   ]
+  ],
+  "answer": 1,
+  "rationale": "The rule successfully generated N-18. The delivery service recorded a routing failure for that same identifier.",
+  "note": "Alert generation worked for T-90. Delivery of N-18 failed. Request a routing correction and end-to-end confirmation with a new test event."
+ },
+ {
+  "id": "A10",
+  "title": "A decision during an outage",
+  "focus": "Safe exception handling",
+  "context": "An order service needs an approval decision before dispatch. Its policy requires pending status whenever that decision is unavailable. A dependency timed out during a scheduled resilience drill.",
+  "question": "Which two records establish what should happen next?",
+  "records": [
+   [
+    "Dependency",
+    "Event log",
+    "Order O-61 timed out before the approval service returned a decision."
+   ],
+   [
+    "State",
+    "Order ledger",
+    "O-61 is pending with no dispatch entry. Its existing request identifier is preserved."
+   ],
+   [
+    "Display",
+    "Status page",
+    "The customer sees a temporary delay message."
+   ],
+   [
+    "History",
+    "Daily report",
+    "Yesterday’s orders were dispatched on time."
+   ]
+  ],
+  "key": [
+   0,
+   1
+  ],
+  "options": [
+   [
+    "Keep O-61 pending and reconcile the original request once the service recovers.",
+    "Preserve the existing order identity and seek a confirmed decision before any dispatch."
+   ],
+   [
+    "Treat the timeout as approval.",
+    "The service returned no decision. The policy requires pending status."
+   ],
+   [
+    "Create another order to replace O-61.",
+    "An existing order is already pending. A second record could duplicate the business action."
+   ]
+  ],
+  "answer": 0,
+  "rationale": "The approval event is inconclusive. The ledger shows that the order is already in the required pending state with no dispatch recorded.",
+  "note": "Order O-61 remains pending after a timeout. Preserve its request identifier, reconcile the decision after recovery and confirm there is only one final outcome."
+ }
+];
+const $=id=>document.getElementById(id);
+const caseState=cases.map(()=>({picked:[],answer:null,seen:false,note:'',view:''}));
+const shortID=i=>cases[i].id.replace('SOC ','');
+const validIndex=()=>{const k=cases.findIndex(c=>c.id.replace(' ','-').toLowerCase()===location.hash.slice(1).toLowerCase());return k<0?0:k};
+let current=validIndex();
+const groupHeading=(i)=>i===0?'SOC triage':i===5?'OWASP Top 10 · 2025':'';
+function refreshList(){
+ let nav='',opts='';
+ for(const [i,c] of cases.entries()){
+  const title=groupHeading(i);
+  if(title){
+   if(i){nav+='</div>';opts+='</optgroup>'}
+   nav+='<h2 class="group '+(i?'second':'')+'">'+title+'</h2><div class="items">';
+   opts+='<optgroup label="'+title+'">';
+  }
+  nav+='<button data-index="'+i+'" '+(i===current?'aria-current="step"':'')+'><span class="num">'+shortID(i)+'</span><span>'+c.title+'</span>'+(caseState[i].seen?'<span class="seen" aria-label="Reviewed">✓</span>':'')+'</button>';
+  opts+='<option value="'+i+'" '+(i===current?'selected':'')+'>'+c.id+' · '+c.title+(caseState[i].seen?' ✓':'')+'</option>';
+ }
+ $('nav').innerHTML=nav+'</div>';
+ $('jump').innerHTML=opts+'</optgroup>';
+ let n=caseState.filter(s=>s.seen).length;
+ $('progress').textContent=n+' of '+cases.length+' reviewed';
+ $('bar').style.width=(n/cases.length*100)+'%';
+}
+const letter=i=>String.fromCharCode(65+i);
+const sameEvidence=(s,c)=>s.picked.length===2&&c.key.every(x=>s.picked.includes(x));
+function showFeedback(){
+ const s=caseState[current],c=cases[current],el=$('feedback');
+ if(!s.view){el.hidden=true;el.innerHTML='';return}
+ const checked=s.view==='check', supported=s.answer===c.answer, proof=sameEvidence(s,c);
+ let title='Worked example';
+ if(checked)title=supported&&proof?'Decision and evidence match':supported?'Good decision. Revisit the evidence.':proof?'Good evidence. Revisit the decision.':'Review the reasoning';
+ el.className=checked&&!(supported&&proof)?'result rethink':'result';
+ el.hidden=false;
+ let body='<h3>'+title+'</h3>';
+ if(checked)body+='<p>'+c.options[s.answer][1]+'</p>';
+ body+='<p><b>Recommended decision</b></p><p>'+letter(c.answer)+' · '+c.options[c.answer][0]+'</p>';
+ if(!checked||!supported)body+='<p>'+c.options[c.answer][1]+'</p>';
+ body+='<p><b>Evidence '+c.key.map(i=>i+1).join(' and ')+'</b></p><p>'+c.rationale+'</p>';
+ body+='<h3 class="handoff">Example handover</h3><p>'+c.note+'</p><button class="link" id="retry">Try this case again</button>';
+ el.innerHTML=body;
+ $('retry').onclick=()=>{s.view='';s.picked=[];s.answer=null;draw(true)};
+}
+function renderCount(){
+ $('count').textContent=caseState[current].picked.length+' / 2';
+ $('error').textContent='';
+}
+function evaluateCase(mode){
+ const s=caseState[current];
+ if(mode==='check' && (s.picked.length!==2||s.answer===null)){
+  $('error').textContent=s.picked.length!==2?'Select exactly two evidence records before checking.':'Select one decision before checking.';
+  return
+ }
+ s.seen=true;s.view=mode;$('error').textContent='';showFeedback();refreshList();
+ $('feedback').focus({preventScroll:true});$('feedback').scrollIntoView({block:'nearest'});
+}
+function draw(focus){
+ const i=current,c=cases[i],s=caseState[i];
+ let records=c.records.map(([time,source,detail],j)=>
+ '<label class="record"><input type="checkbox" name="record" value="'+j+'" '+(s.picked.includes(j)?'checked':'')+'><span><span class="meta"><b>'+(j+1)+' · '+time+'</b><span>'+source+'</span></span><span class="detail">'+detail+'</span></span></label>').join('');
+ let options=c.options.map(([opt],j)=>'<label class="choice"><input type="radio" name="action" value="'+j+'" '+(s.answer===j?'checked':'')+'><span><b>'+letter(j)+'</b>'+opt+'</span></label>').join('');
+ $('case').innerHTML=`<div class="topline"><strong>${i<5?c.id:"OWASP "+c.id+" · 2025"} &nbsp;/&nbsp; ${c.focus}</strong><span class="badge">Synthetic evidence</span></div>
+ <h1 id="title" tabindex="-1">${c.title}</h1><p class="intro">${c.context}</p>
+ <div class="stack">
+ <section class="panel"><fieldset><legend><span class="rowhead"><span><span class="step">01</span><strong>Select evidence</strong></span><span class="count" id="count" aria-live="polite"></span></span></legend>
+ <p class="prompt">${c.question}</p>
+ <div class="choices">${records}</div></fieldset></section>
+ <section class="panel"><fieldset><legend><span class="step">02</span><strong>Make a decision</strong></legend>
+ <p class="prompt">Choose the action best supported by the records and the stated policy.</p>
+ <div class="choices">${options}</div></fieldset>
+ <div class="actions"><button class="primary" id="check">Check my answer</button><button class="link" id="reveal">Show walkthrough</button></div>
+ <p class="error" role="alert" id="error"></p>
+ <div id="feedback" role="region" aria-label="Worked reasoning" tabindex="-1" hidden></div>
+ <div class="notes"><label for="note">My handover note</label><textarea maxlength="2000" id="note" placeholder="What happened? What supports it? Who acts next?"></textarea><small>Use fictional details only. Save notes before reloading or closing.</small></div></section>
+ </div>`;
+ document.querySelectorAll('input[name=record]').forEach(b=>b.onchange=()=>{
+  const v=Number(b.value);
+  if(b.checked&&s.picked.length===2){b.checked=false;$('error').textContent='Two records are already selected. Deselect one to change your choice.';$('count').textContent='Limit 2';return}
+  s.picked=b.checked?s.picked.concat(v):s.picked.filter(j=>j!==v);
+  s.view='';showFeedback();renderCount();
+ });
+ document.querySelectorAll('input[name=action]').forEach(b=>b.onchange=()=>{
+  s.answer=Number(b.value);s.view='';showFeedback();renderCount()
+ });
+ $('note').value=s.note;$('note').oninput=e=>{s.note=e.target.value};
+ $('check').onclick=()=>evaluateCase('check');$('reveal').onclick=()=>evaluateCase('show');
+ $('position').textContent='Case '+(i+1)+' / '+cases.length;
+ $('prev').disabled=i===0;$('next').textContent=i===cases.length-1?'First case ↺':'Next case →';
+ renderCount();showFeedback();refreshList();
+ if(focus){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function jumpTo(i){
+ if(!Number.isInteger(i)||i<0||i>=cases.length)return;
+ current=i;const hash='#'+cases[i].id.toLowerCase().replace(' ','-');
+ try{history.replaceState(null,'',hash)}catch(e){location.hash=hash}
+ draw(true)
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)jumpTo(Number(b.dataset.index))};
+$('jump').onchange=e=>jumpTo(Number(e.target.value));
+$('next').onclick=()=>jumpTo((current+1)%cases.length);
+$('prev').onclick=()=>jumpTo(current-1);
+window.addEventListener('hashchange',()=>{const i=validIndex();if(current!==i){current=i;draw(true)}});
+$('export').onclick=()=>{
+ let data=['Defensive security practice','AI-assisted exercises using fictional records. No platform credit.','Notes from this visit',''];
+ caseState.forEach((s,i)=>{
+  if(!s.seen&&!s.note&&!s.picked.length&&s.answer===null)return;
+  data.push(cases[i].id+' · '+cases[i].title,s.seen?'Walkthrough reviewed':'In progress','Selected records — '+(s.picked.map(j=>j+1).join(', ')||'None'),'My decision — '+(s.answer===null?'No selection':cases[i].options[s.answer][0]),'My notes',s.note||'(no notes)','')
+ });
+ if(data.length===4)data.push('No cases reviewed or notes entered yet.');
+ const url=URL.createObjectURL(new Blob([data.join('\n')],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='defensive-security-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+};
+draw(false);
+</script></body></html>
